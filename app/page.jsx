@@ -40,7 +40,7 @@ const KNIVES = [
     }
   },
   {
-    id:"field", name:"DALA", price:20, tier:"arzon", tip:"Ov pichoq", b1:"#a8b890",
+    id:"field", name:"DALA", price:120, tier:"arzon", tip:"Ov pichoq", b1:"#a8b890",
     draw(ctx,t){
       const bg=ctx.createLinearGradient(-7,0,7,0);
       bg.addColorStop(0,"#445533");bg.addColorStop(.4,"#88aa66");bg.addColorStop(.5,"#bbcc99");bg.addColorStop(.6,"#88aa66");bg.addColorStop(1,"#445533");
@@ -56,7 +56,7 @@ const KNIVES = [
     }
   },
   {
-    id:"bone", name:"SUYAK", price:35, tier:"arzon", tip:"Qadimiy qurol", b1:"#e8dfc0",
+    id:"bone", name:"SUYAK", price:175, tier:"arzon", tip:"Qadimiy qurol", b1:"#e8dfc0",
     draw(ctx,t){
       const bg=ctx.createLinearGradient(-6,0,6,0);
       bg.addColorStop(0,"#8a7a55");bg.addColorStop(.4,"#d4c890");bg.addColorStop(.5,"#efe8c5");bg.addColorStop(.6,"#d4c890");bg.addColorStop(1,"#8a7a55");
@@ -75,7 +75,7 @@ const KNIVES = [
     }
   },
   {
-    id:"rusty", name:"ZANGORI", price:50, tier:"arzon", tip:"Eskirgan temir", b1:"#cc7744",
+    id:"rusty", name:"ZANGORI", price:205, tier:"arzon", tip:"Eskirgan temir", b1:"#cc7744",
     draw(ctx,t){
       const bg=ctx.createLinearGradient(-7,0,7,0);
       bg.addColorStop(0,"#5a2a10");bg.addColorStop(.3,"#aa5522");bg.addColorStop(.5,"#cc7744");bg.addColorStop(.7,"#aa5522");bg.addColorStop(1,"#5a2a10");
@@ -90,7 +90,7 @@ const KNIVES = [
     }
   },
   {
-    id:"wood", name:"YONG'OCH", price:65, tier:"arzon", tip:"Yog'och dastali", b1:"#d4a878",
+    id:"wood", name:"YONG'OCH", price:265, tier:"arzon", tip:"Yog'och dastali", b1:"#d4a878",
     draw(ctx,t){
       const bg=ctx.createLinearGradient(-6,0,6,0);
       bg.addColorStop(0,"#6a8898");bg.addColorStop(.4,"#b0c8d8");bg.addColorStop(.5,"#d8eaf4");bg.addColorStop(.6,"#b0c8d8");bg.addColorStop(1,"#6a8898");
@@ -105,7 +105,7 @@ const KNIVES = [
     }
   },
   {
-    id:"stone", name:"TOSH", price:80, tier:"arzon", tip:"Tosh davri", b1:"#aaaaaa",
+    id:"stone", name:"TOSH", price:305, tier:"arzon", tip:"Tosh davri", b1:"#aaaaaa",
     draw(ctx,t){
       const bg=ctx.createLinearGradient(-9,0,9,0);
       bg.addColorStop(0,"#445544");bg.addColorStop(.3,"#888888");bg.addColorStop(.5,"#bbbbbb");bg.addColorStop(.7,"#888888");bg.addColorStop(1,"#445544");
@@ -120,7 +120,7 @@ const KNIVES = [
     }
   },
   {
-    id:"copper", name:"BRONZA", price:100, tier:"arzon", tip:"Qadimiy bronza", b1:"#d4884a",
+    id:"copper", name:"BRONZA", price:355, tier:"arzon", tip:"Qadimiy bronza", b1:"#d4884a",
     draw(ctx,t){
       const oxidize=Math.sin(t*.06)*.5+.5;
       const bg=ctx.createLinearGradient(-8,0,8,0);
@@ -141,7 +141,7 @@ const KNIVES = [
     }
   },
   {
-    id:"iron", name:"TEMIR", price:120, tier:"arzon", tip:"Sof temir", b1:"#999aaa",
+    id:"iron", name:"TEMIR", price:395, tier:"arzon", tip:"Sof temir", b1:"#999aaa",
     draw(ctx,t){
       const bg=ctx.createLinearGradient(-7,0,7,0);
       bg.addColorStop(0,"#333344");bg.addColorStop(.35,"#888899");bg.addColorStop(.5,"#aabbcc");bg.addColorStop(.65,"#888899");bg.addColorStop(1,"#333344");
@@ -158,7 +158,7 @@ const KNIVES = [
     }
   },
   {
-    id:"slate", name:"SHIFER", price:135, tier:"arzon", tip:"Qora tosh", b1:"#778899",
+    id:"slate", name:"SHIFER", price:445, tier:"arzon", tip:"Qora tosh", b1:"#778899",
     draw(ctx,t){
       const bg=ctx.createLinearGradient(-7,0,7,0);
       bg.addColorStop(0,"#1a2230");bg.addColorStop(.4,"#445566");bg.addColorStop(.5,"#667788");bg.addColorStop(.6,"#445566");bg.addColorStop(1,"#1a2230");
@@ -174,7 +174,7 @@ const KNIVES = [
     }
   },
   {
-    id:"flint", name:"CHAQMOQTOSH", price:150, tier:"arzon", tip:"Qadimiy chaqmoq", b1:"#cc9966",
+    id:"flint", name:"CHAQMOQTOSH", price:495, tier:"arzon", tip:"Qadimiy chaqmoq", b1:"#cc9966",
     draw(ctx,t){
       const bg=ctx.createLinearGradient(-9,0,9,0);
       bg.addColorStop(0,"#6a4418");bg.addColorStop(.3,"#aa7744");bg.addColorStop(.5,"#cc9966");bg.addColorStop(.7,"#aa7744");bg.addColorStop(1,"#6a4418");
@@ -190,7 +190,7 @@ const KNIVES = [
 
   /* ────────────── O'RTACHA TOIFA (200–450) ────────────── */
   {
-    id:"gold", name:"OLTIN", price:200, tier:"ortacha", tip:"Qirol pichoq", b1:"#ffd700",
+    id:"gold", name:"OLTIN", price:550, tier:"ortacha", tip:"Qirol pichoq", b1:"#ffd700",
     draw(ctx,t){
       const bg=ctx.createLinearGradient(-9,0,9,0);
       bg.addColorStop(0,"#8b6010");bg.addColorStop(.3,"#e8c020");bg.addColorStop(.5,"#fff8c0");bg.addColorStop(.7,"#e8c020");bg.addColorStop(1,"#8b6010");
@@ -212,7 +212,7 @@ const KNIVES = [
     }
   },
   {
-    id:"silver", name:"KUMUSH", price:230, tier:"ortacha", tip:"Rapira", b1:"#ddeeff",
+    id:"silver", name:"KUMUSH", price:605, tier:"ortacha", tip:"Rapira", b1:"#ddeeff",
     draw(ctx,t){
       const bg=ctx.createLinearGradient(-4,0,4,0);
       bg.addColorStop(0,"#8899aa");bg.addColorStop(.5,"#ffffff");bg.addColorStop(1,"#8899aa");
@@ -231,7 +231,7 @@ const KNIVES = [
     }
   },
   {
-    id:"red", name:"QIZIL", price:260, tier:"ortacha", tip:"Qon ichuvchi", b1:"#ff4444",
+    id:"red", name:"QIZIL", price:705, tier:"ortacha", tip:"Qon ichuvchi", b1:"#ff4444",
     draw(ctx,t){
       const bg=ctx.createLinearGradient(-8,0,8,0);
       bg.addColorStop(0,"#550000");bg.addColorStop(.35,"#cc1100");bg.addColorStop(.5,"#ff6655");bg.addColorStop(.65,"#cc1100");bg.addColorStop(1,"#550000");
@@ -249,7 +249,7 @@ const KNIVES = [
     }
   },
   {
-    id:"purple", name:"BINAFSHA", price:290, tier:"ortacha", tip:"Sehrgar asosi", b1:"#cc44ff",
+    id:"purple", name:"BINAFSHA", price:795, tier:"ortacha", tip:"Sehrgar asosi", b1:"#cc44ff",
     draw(ctx,t){
       const pulse=Math.sin(t*.08)*.5+.5;
       const bg=ctx.createLinearGradient(-8,0,8,0);
@@ -271,7 +271,7 @@ const KNIVES = [
     }
   },
   {
-    id:"green", name:"ZAHAR", price:320, tier:"ortacha", tip:"O'lik zahar", b1:"#44ff88",
+    id:"green", name:"ZAHAR", price:855, tier:"ortacha", tip:"O'lik zahar", b1:"#44ff88",
     draw(ctx,t){
       const drip=Math.sin(t*.1)*.5+.5;
       const bg=ctx.createLinearGradient(-8,0,8,0);
@@ -293,7 +293,7 @@ const KNIVES = [
     }
   },
   {
-    id:"dark", name:"TUNGI", price:350, tier:"ortacha", tip:"Assassin shpagi", b1:"#445566",
+    id:"dark", name:"TUNGI", price:945, tier:"ortacha", tip:"Assassin shpagi", b1:"#445566",
     draw(ctx,t){
       const bg=ctx.createLinearGradient(-5,0,5,0);
       bg.addColorStop(0,"#0a0a14");bg.addColorStop(.4,"#2a3a4a");bg.addColorStop(.5,"#5a6a7a");bg.addColorStop(.6,"#2a3a4a");bg.addColorStop(1,"#0a0a14");
@@ -310,7 +310,7 @@ const KNIVES = [
     }
   },
   {
-    id:"fire", name:"OLOV", price:380, tier:"ortacha", tip:"Alanga pichoq", b1:"#ff8833",
+    id:"fire", name:"OLOV", price:1100, tier:"ortacha", tip:"Alanga pichoq", b1:"#ff8833",
     draw(ctx,t){
       const flame=Math.sin(t*.12)*.5+.5;
       const bg=ctx.createLinearGradient(-8,0,8,0);
@@ -330,7 +330,7 @@ const KNIVES = [
     }
   },
   {
-    id:"ice", name:"MUZ", price:410, tier:"ortacha", tip:"Sovuq pichoq", b1:"#88ddff",
+    id:"ice", name:"MUZ", price:1195, tier:"ortacha", tip:"Sovuq pichoq", b1:"#88ddff",
     draw(ctx,t){
       const frost=Math.sin(t*.07)*.5+.5;
       const bg=ctx.createLinearGradient(-7,0,7,0);
@@ -352,7 +352,7 @@ const KNIVES = [
     }
   },
   {
-    id:"obsidian", name:"OBSIDIAN", price:430, tier:"ortacha", tip:"Vulkan shishi", b1:"#9966ff",
+    id:"obsidian", name:"OBSIDIAN", price:1265, tier:"ortacha", tip:"Vulkan shishi", b1:"#9966ff",
     draw(ctx,t){
       const gleam=Math.sin(t*.09)*.5+.5;
       const bg=ctx.createLinearGradient(-8,0,8,0);
@@ -377,7 +377,7 @@ const KNIVES = [
 
   /* ────────────── QIMMAT TOIFA (550–900) ────────────── */
   {
-    id:"rainbow", name:"KAMALAK", price:550, tier:"qimmat", tip:"Rang-barang", b1:"#ff88ff",
+    id:"rainbow", name:"KAMALAK", price:1345, tier:"qimmat", tip:"Rang-barang", b1:"#ff88ff",
     draw(ctx,t){
       const phase=t*.04;
       const bg=ctx.createLinearGradient(-10,-2,10,44);
@@ -398,7 +398,7 @@ const KNIVES = [
     }
   },
   {
-    id:"diamond", name:"BRILLIANT", price:600, tier:"qimmat", tip:"Eng noyob tosh", b1:"#aaffff",
+    id:"diamond", name:"BRILLIANT", price:1395, tier:"qimmat", tip:"Eng noyob tosh", b1:"#aaffff",
     draw(ctx,t){
       const pulse=Math.sin(t*.06)*.5+.5;
       const bg=ctx.createLinearGradient(-9,0,9,0);
@@ -421,7 +421,7 @@ const KNIVES = [
     }
   },
   {
-    id:"lava", name:"LAVA", price:640, tier:"qimmat", tip:"Vulkan qilichи", b1:"#ff6600",
+    id:"lava", name:"LAVA", price:1445, tier:"qimmat", tip:"Vulkan qilichи", b1:"#ff6600",
     draw(ctx,t){
       const melt=Math.sin(t*.08)*.5+.5;
       const bg=ctx.createLinearGradient(-8,0,8,0);
@@ -439,7 +439,7 @@ const KNIVES = [
     }
   },
   {
-    id:"storm", name:"BO'RON", price:680, tier:"qimmat", tip:"Chaqmoq pichoq", b1:"#88aaff",
+    id:"storm", name:"BO'RON", price:1600, tier:"qimmat", tip:"Chaqmoq pichoq", b1:"#88aaff",
     draw(ctx,t){
       const bolt=Math.sin(t*.15)*.5+.5;
       const bg=ctx.createLinearGradient(-7,0,7,0);
@@ -460,7 +460,7 @@ const KNIVES = [
     }
   },
   {
-    id:"void", name:"BO'SHLIQ", price:720, tier:"qimmat", tip:"Qorong'u bo'shliq", b1:"#6622aa",
+    id:"void", name:"BO'SHLIQ", price:1695, tier:"qimmat", tip:"Qorong'u bo'shliq", b1:"#6622aa",
     draw(ctx,t){
       const ripple=Math.sin(t*.07)*.5+.5;
       const bg=ctx.createLinearGradient(-8,0,8,0);
@@ -480,7 +480,7 @@ const KNIVES = [
     }
   },
   {
-    id:"solar", name:"QUYOSh", price:760, tier:"qimmat", tip:"Quyosh nuri", b1:"#ffdd44",
+    id:"solar", name:"QUYOSh", price:1785, tier:"qimmat", tip:"Quyosh nuri", b1:"#ffdd44",
     draw(ctx,t){
       const glow=Math.sin(t*.06)*.5+.5;
       const bg=ctx.createLinearGradient(-8,0,8,0);
@@ -502,7 +502,7 @@ const KNIVES = [
     }
   },
   {
-    id:"cosmic", name:"KOSMIK", price:800, tier:"qimmat", tip:"Galaktika pichoq", b1:"#aa88ff",
+    id:"cosmic", name:"KOSMIK", price:1895, tier:"qimmat", tip:"Galaktika pichoq", b1:"#aa88ff",
     draw(ctx,t){
       const spin=t*.03;
       const bg=ctx.createLinearGradient(-8,0,8,0);
@@ -522,7 +522,7 @@ const KNIVES = [
     }
   },
   {
-    id:"angel", name:"FARISHTA", price:850, tier:"qimmat", tip:"Osmon qilich", b1:"#eeeeff",
+    id:"angel", name:"FARISHTA", price:2000, tier:"qimmat", tip:"Osmon qilich", b1:"#eeeeff",
     draw(ctx,t){
       const holy=Math.sin(t*.06)*.5+.5;
       const bg=ctx.createLinearGradient(-7,0,7,0);
@@ -543,7 +543,7 @@ const KNIVES = [
     }
   },
   {
-    id:"demon", name:"SHAYTON", price:900, tier:"qimmat", tip:"Jahannam qilich", b1:"#ff2233",
+    id:"demon", name:"SHAYTON", price:2300, tier:"qimmat", tip:"Jahannam qilich", b1:"#ff2233",
     draw(ctx,t){
       const evil=Math.sin(t*.08)*.5+.5;
       const bg=ctx.createLinearGradient(-9,0,9,0);
