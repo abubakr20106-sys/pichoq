@@ -1,5 +1,3 @@
-
-
 "use client";
 import { useEffect, useRef, useState, useCallback } from "react";
 
@@ -16,10 +14,6 @@ const STAGES = Array.from({ length: 20 }, (_, i) => {
   };
 });
 
-/* ══════════════════════════════════════════════════════
-   39 TA UNIKAL PICHOQ — 3 ta narx toifasi
-   ARZON: 0-150  |  O'RTACHA: 200-450  |  QIMMAT: 550-900
-══════════════════════════════════════════════════════ */
 const KNIVES = [
 
   /* ────────────── ARZON TOIFA (0–150) ────────────── */
@@ -188,7 +182,7 @@ const KNIVES = [
     }
   },
 
-  /* ────────────── O'RTACHA TOIFA (200–450) ────────────── */
+  /* ────────────── O'RTACHA TOIFA ────────────── */
   {
     id:"gold", name:"OLTIN", price:550, tier:"ortacha", tip:"Qirol pichoq", b1:"#ffd700",
     draw(ctx,t){
@@ -375,7 +369,7 @@ const KNIVES = [
     }
   },
 
-  /* ────────────── QIMMAT TOIFA (550–900) ────────────── */
+  /* ────────────── QIMMAT TOIFA ────────────── */
   {
     id:"rainbow", name:"KAMALAK", price:1345, tier:"qimmat", tip:"Rang-barang", b1:"#ff88ff",
     draw(ctx,t){
@@ -421,7 +415,7 @@ const KNIVES = [
     }
   },
   {
-    id:"lava", name:"LAVA", price:1445, tier:"qimmat", tip:"Vulkan qilichи", b1:"#ff6600",
+    id:"lava", name:"LAVA", price:1445, tier:"qimmat", tip:"Vulkan qilichi", b1:"#ff6600",
     draw(ctx,t){
       const melt=Math.sin(t*.08)*.5+.5;
       const bg=ctx.createLinearGradient(-8,0,8,0);
@@ -431,7 +425,7 @@ const KNIVES = [
       for(let i=0;i<6;i++){const lx=(Math.sin(t*.05+i)*4),ly=5+i*6;ctx.beginPath();ctx.ellipse(lx,ly,3,1.5,.3,0,Math.PI*2);ctx.fillStyle=`rgba(255,${150+melt*80},0,${.3+melt*.2})`;ctx.fill();}
       ctx.beginPath();ctx.moveTo(0,-3);ctx.lineTo(-1,36);ctx.strokeStyle=`rgba(255,180,0,${.4+melt*.3})`;ctx.lineWidth=2;ctx.stroke();
       const gg=ctx.createLinearGradient(-13,0,13,0);gg.addColorStop(0,"#220000");gg.addColorStop(.3,"#772200");gg.addColorStop(.7,"#aa3300");gg.addColorStop(1,"#220000");
-      ctx.beginPath();ctx.moveTo(-13,44);ctx.lineTo(-13,54);ctx.arc(-13,54,0,0,0);ctx.lineTo(13,54);ctx.lineTo(13,44);ctx.closePath();ctx.fillStyle=gg;ctx.fill();
+      ctx.beginPath();ctx.moveTo(-13,44);ctx.lineTo(-13,54);ctx.lineTo(13,54);ctx.lineTo(13,44);ctx.closePath();ctx.fillStyle=gg;ctx.fill();
       const hg=ctx.createLinearGradient(-8,0,8,0);hg.addColorStop(0,"#110000");hg.addColorStop(.4,"#551100");hg.addColorStop(1,"#110000");
       ctx.beginPath();ctx.roundRect(-8,54,16,22,2);ctx.fillStyle=hg;ctx.fill();
       for(let i=0;i<7;i++){ctx.fillStyle=`rgba(255,${80+melt*60},0,${.08+i*.015})`;ctx.fillRect(-7,55+i*3,14,2.5);}
@@ -480,7 +474,7 @@ const KNIVES = [
     }
   },
   {
-    id:"solar", name:"QUYOSh", price:1785, tier:"qimmat", tip:"Quyosh nuri", b1:"#ffdd44",
+    id:"solar", name:"QUYOSH", price:1785, tier:"qimmat", tip:"Quyosh nuri", b1:"#ffdd44",
     draw(ctx,t){
       const glow=Math.sin(t*.06)*.5+.5;
       const bg=ctx.createLinearGradient(-8,0,8,0);
@@ -592,43 +586,28 @@ function mkItems(n){
 }
 function mkStage(n,sc=0){
   const cfg=STAGES[Math.min(n-1,19)];
-  return{n,sc,appleCoins:0,maxK:cfg.knives,left:cfg.knives,base:cfg.speed,pat:cfg.pattern,boss:cfg.boss,ang:0,spd:cfg.speed,at:0,rt:0,stuck:[],items:mkItems(n),knife:null,alive:true,bossScale:1,bossT:0,logZoom:0,combo:0,lastHitTime:0};
+  return{n,sc,appleScore:0,maxK:cfg.knives,left:cfg.knives,base:cfg.speed,pat:cfg.pattern,boss:cfg.boss,ang:0,spd:cfg.speed,at:0,rt:0,stuck:[],items:mkItems(n),knife:null,alive:true,bossScale:1,bossT:0,logZoom:0,combo:0,lastHitTime:0};
 }
 
 /* ── REALISTIC LOG SPLIT PHYSICS ── */
 function mkSplitPieces(logAng){
-  const sectorNoise=[
-    (Math.random()-.5)*.4,
-    (Math.random()-.5)*.4,
-    (Math.random()-.5)*.4,
-  ];
+  const sectorNoise=[(Math.random()-.5)*.4,(Math.random()-.5)*.4,(Math.random()-.5)*.4];
   return[0,1,2].map(i=>{
     const baseStart=logAng+(i/3)*Math.PI*2;
     const baseEnd=logAng+((i+1)/3)*Math.PI*2;
     const sa=baseStart+sectorNoise[i];
     const ea=baseEnd+sectorNoise[(i+1)%3];
     const midAng=(sa+ea)/2;
-    // Har bo'lakning og'irligi sektor kengligiga mutanosib
     const sectorWidth=Math.abs(ea-sa);
     const mass=0.6+sectorWidth/(Math.PI*2/3)*0.8;
-    // Tashqariga yo'nalgan tezlik + tasodifiy og'ish
     const dirJitter=(Math.random()-.5)*.7;
     const speed=(2.5+Math.random()*3)/mass;
     const vx=Math.cos(midAng+dirJitter)*speed+(Math.random()-.5)*1.2;
     const vy=Math.sin(midAng+dirJitter)*speed-(1.2+Math.random()*2)/mass;
-    // Aylanish: engil bo'lak tezroq aylanadi
     const vrot=((Math.random()-.5)*.18)/mass;
-    // Har bo'lak logning o'z markazidan chiqadi (biroz ofset)
     const startX=LCX+Math.cos(midAng)*LR*0.3;
     const startY=LCY+Math.sin(midAng)*LR*0.3;
-    return{
-      startAng:sa,endAng:ea,
-      x:startX,y:startY,
-      vx,vy,vrot,rot:0,
-      mass,alpha:1,
-      life:55+Math.floor(Math.random()*20),
-      maxLife:70,
-    };
+    return{startAng:sa,endAng:ea,x:startX,y:startY,vx,vy,vrot,rot:0,mass,alpha:1,life:55+Math.floor(Math.random()*20),maxLife:70};
   });
 }
 
@@ -637,24 +616,20 @@ function drawLogPiece(ctx,p){
   if(p.life<=0||p.alpha<=0)return;
   ctx.save();
   ctx.globalAlpha=Math.max(0,p.alpha);
-  ctx.translate(p.x,p.y);
-  ctx.rotate(p.rot);
+  ctx.translate(p.x,p.y);ctx.rotate(p.rot);
   ctx.beginPath();ctx.moveTo(0,0);ctx.arc(0,0,LR,p.startAng-p.rot,p.endAng-p.rot);ctx.closePath();
   const rg=ctx.createRadialGradient(-LR*.25,-LR*.25,LR*.08,0,0,LR);
   rg.addColorStop(0,"#a05020");rg.addColorStop(.45,"#6b3510");rg.addColorStop(1,"#2e1406");
   ctx.fillStyle=rg;
   ctx.shadowColor="rgba(0,0,0,.55)";ctx.shadowBlur=12;ctx.shadowOffsetX=3;ctx.shadowOffsetY=5;
   ctx.fill();ctx.shadowBlur=0;ctx.shadowOffsetX=0;ctx.shadowOffsetY=0;
-  // halqalar
   [14,28,42,56,LR-4].forEach((r,idx)=>{
     if(r>=LR)return;
     ctx.beginPath();ctx.arc(0,0,r,p.startAng-p.rot,p.endAng-p.rot);
     ctx.strokeStyle=`rgba(0,0,0,${.08+idx*.016})`;ctx.lineWidth=1.1;ctx.stroke();
   });
-  // rim
   ctx.beginPath();ctx.moveTo(0,0);ctx.arc(0,0,LR,p.startAng-p.rot,p.endAng-p.rot);ctx.closePath();
   ctx.strokeStyle="rgba(140,70,20,.85)";ctx.lineWidth=2.2;ctx.stroke();
-  // kesim chiziqlari (yog'och ichi)
   [p.startAng-p.rot,p.endAng-p.rot].forEach(a=>{
     ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(Math.cos(a)*LR,Math.sin(a)*LR);
     ctx.strokeStyle="rgba(200,140,80,.45)";ctx.lineWidth=1.8;ctx.stroke();
@@ -722,7 +697,6 @@ function drawBomb(ctx,bx,by,shake){
   ctx.restore();
 }
 
-/* ── KNIFE SVG for UI (canvas-based) ── */
 function KnifeSVG({kDef,size=1,animated=false}){
   const cvRef=useRef(null);
   const rafRef=useRef(null);
@@ -745,9 +719,6 @@ function KnifeSVG({kDef,size=1,animated=false}){
   return <canvas ref={cvRef} width={W} height={H} style={{display:"block"}}/>;
 }
 
-/* ══════════════════════════════════════════════════════
-   MAIN COMPONENT
-══════════════════════════════════════════════════════ */
 export default function KnifeHit(){
   const canvasRef=useRef(null);
   const gRef=useRef(null);
@@ -757,6 +728,8 @@ export default function KnifeHit(){
   const selectedKnifeRef=useRef("basic");
   const frameT=useRef(0);
   const totalCoinsRef=useRef(0);
+  // ── YANGI: appleScore uchun doimiy ref ──
+  const totalAppleRef=useRef(0);
 
   const R=useRef({
     bump:0,bumpDir:1,shake:{x:0,y:0,life:0},
@@ -771,6 +744,8 @@ export default function KnifeHit(){
   const [ui,setUi]=useState({score:0,appleScore:0,stage:1,left:5,maxK:5,progress:0});
   const [bestScore,setBestScore]=useState(0);
   const [totalCoins,setTotalCoins]=useState(0);
+  // ── YANGI: totalAppleScore state ──
+  const [totalAppleScore,setTotalAppleScore]=useState(0);
   const [selectedKnife,setSelectedKnife]=useState("basic");
   const [ownedKnives,setOwnedKnives]=useState(["basic"]);
   const [overlayData,setOverlayData]=useState(null);
@@ -785,6 +760,9 @@ export default function KnifeHit(){
     setBestScore(parseInt(localStorage.getItem("kh_best")||"0"));
     const coins=parseInt(localStorage.getItem("kh_coins")||"0");
     setTotalCoins(coins);totalCoinsRef.current=coins;
+    // ── YANGI: appleScore ni localStorage dan yuklash ──
+    const apple=parseInt(localStorage.getItem("kh_apple")||"0");
+    setTotalAppleScore(apple);totalAppleRef.current=apple;
     const owned=JSON.parse(localStorage.getItem("kh_owned")||'["basic"]');
     setOwnedKnives(owned);
     const sel=localStorage.getItem("kh_sel")||"basic";
@@ -795,6 +773,13 @@ export default function KnifeHit(){
     const next=totalCoinsRef.current+amount;
     totalCoinsRef.current=next;setTotalCoins(next);
     if(typeof window!=="undefined")localStorage.setItem("kh_coins",next.toString());
+  },[]);
+
+  // ── YANGI: appleScore ni doimiy saqlash funksiyasi ──
+  const addAppleScore=useCallback(amount=>{
+    const next=totalAppleRef.current+amount;
+    totalAppleRef.current=next;setTotalAppleScore(next);
+    if(typeof window!=="undefined")localStorage.setItem("kh_apple",next.toString());
   },[]);
 
   const syncUi=useCallback(G=>{
@@ -864,16 +849,7 @@ export default function KnifeHit(){
     if(R.splitting){
       let done=true;
       R.splitPieces.forEach(p=>{
-        if(p.life>0){
-          done=false;
-          p.x+=p.vx;p.y+=p.vy;
-          p.vy+=.32/p.mass;  // gravitatsiya: og'irroq bo'lak sekinroq tushadi
-          p.vx*=.985;        // havo qarshiligi
-          p.rot+=p.vrot;
-          p.vrot*=.98;       // aylanish pasayadi
-          p.alpha=Math.min(1,p.life/p.maxLife*1.6);
-          p.life--;
-        }
+        if(p.life>0){done=false;p.x+=p.vx;p.y+=p.vy;p.vy+=.32/p.mass;p.vx*=.985;p.rot+=p.vrot;p.vrot*=.98;p.alpha=Math.min(1,p.life/p.maxLife*1.6);p.life--;}
       });
       if(done)R.splitting=false;
     }
@@ -927,14 +903,17 @@ export default function KnifeHit(){
         const impX=LCX+Math.cos(G.ang+rel)*zLR,impY=LCY+Math.sin(G.ang+rel)*zLR;
         if(G.stuck.some(sk=>adiff(sk.angle,rel)<.19)){
           G.alive=false;triggerDead();playCrash();saveBest(G.sc);
-          setOverlayData({title:"GAME\nOVER",sub:"COLLISION!",score:G.sc,appleScore:G.appleScore||0,coins:totalCoinsRef.current,type:"dead"});
+          setOverlayData({title:"GAME\nOVER",sub:"COLLISION!",score:G.sc,appleScore:totalAppleRef.current,coins:totalCoinsRef.current,type:"dead"});
           rafRef.current=requestAnimationFrame(loopRef.current);return;
         }
         let hitBomb=false;
         G.items=G.items.filter(it=>{
           if(adiff(it.angle,rel)<.46){
             if(it.type==="apple"){
-              G.sc+=10;G.appleScore=(G.appleScore||0)+10;
+              G.sc+=10;
+              G.appleScore=(G.appleScore||0)+10;
+              // ── YANGI: har olma urganida darhol localStorage ga saqlash ──
+              addAppleScore(10);
               addCoins(5);playCoin();
               R.floats.push({x:LCX,y:G.knife.y-18,txt:"🍎 +10  🪙+5",life:55});
               const wa=G.ang+it.angle;triggerSplat(LCX+Math.cos(wa)*(zLR-2),LCY+Math.sin(wa)*(zLR-2));
@@ -944,7 +923,7 @@ export default function KnifeHit(){
         });
         if(hitBomb){
           G.alive=false;saveBest(G.sc);
-          setOverlayData({title:"BOOM!",sub:"BOMB HIT!",score:G.sc,appleScore:G.appleScore||0,coins:totalCoinsRef.current,type:"dead"});
+          setOverlayData({title:"BOOM!",sub:"BOMB HIT!",score:G.sc,appleScore:totalAppleRef.current,coins:totalCoinsRef.current,type:"dead"});
           rafRef.current=requestAnimationFrame(loopRef.current);return;
         }
         triggerHit(impX,impY);playThunk();
@@ -956,11 +935,14 @@ export default function KnifeHit(){
           G.alive=false;saveBest(G.sc);
           triggerSplit(G.ang);triggerConfetti();
           if(G.n>=20){
-            setTimeout(()=>setOverlayData({title:"LEGEND!",sub:"ALL 20 STAGES!",score:G.sc,appleScore:G.appleScore||0,coins:totalCoinsRef.current,type:"win"}),1400);
+            setTimeout(()=>setOverlayData({title:"LEGEND!",sub:"ALL 20 STAGES!",score:G.sc,appleScore:totalAppleRef.current,coins:totalCoinsRef.current,type:"win"}),1400);
           }else{
             setTimeout(()=>{
               R.cracks=[];R.splitPieces=[];R.splitting=false;
-              const G2=mkStage(G.n+1,G.sc);G2.appleScore=G.appleScore||0;G2.logZoom=0;
+              const G2=mkStage(G.n+1,G.sc);
+              // ── YANGI: bosqich o'tganda appleScore saqlanadi ──
+              G2.appleScore=G.appleScore||0;
+              G2.logZoom=0;
               gRef.current=G2;syncUi(G2);setPhaseSync("play");
               rafRef.current=requestAnimationFrame(loopRef.current);
             },1400);
@@ -991,7 +973,7 @@ export default function KnifeHit(){
       ctx.fillText(f.txt,f.x,f.y);ctx.restore();f.y-=1.7;f.life--;if(f.life<=0)R.floats.splice(i,1);
     }
     rafRef.current=requestAnimationFrame(loopRef.current);
-  },[updateR,drawR,triggerHit,triggerDead,triggerSplat,triggerBomb,triggerConfetti,triggerSplit,handleCombo,syncUi,saveBest,addCoins]);
+  },[updateR,drawR,triggerHit,triggerDead,triggerSplat,triggerBomb,triggerConfetti,triggerSplit,handleCombo,syncUi,saveBest,addCoins,addAppleScore]);
 
   useEffect(()=>{loopRef.current=loop;},[loop]);
 
@@ -999,7 +981,11 @@ export default function KnifeHit(){
     cancelAnimationFrame(rafRef.current);
     Object.assign(R,{bump:0,bumpDir:1,shake:{x:0,y:0,life:0},flashes:[],particles:[],splatters:[],vibrate:[],cracks:[],confetti:[],floats:[],splitPieces:[],splitting:false});
     frameT.current=0;
-    const G=mkStage(1,0);G.appleScore=0;gRef.current=G;
+    const G=mkStage(1,0);
+    // ── YANGI: yangi o'yinda appleScore 0 dan boshlaydi, lekin
+    //    totalAppleRef (localStorage) saqlanib qoladi ──
+    G.appleScore=0;
+    gRef.current=G;
     syncUi(G);setOverlayData(null);setPhaseSync("play");setScreen("game");
     rafRef.current=requestAnimationFrame(loop);
   },[loop,syncUi]);
@@ -1018,9 +1004,8 @@ export default function KnifeHit(){
   const stageColor=n=>n<=5?"#4caf50":n<=10?"#ffb300":n<=15?"#e94560":"#e8c840";
   const selKnifeDef=KNIVES.find(k=>k.id===selectedKnife)||KNIVES[0];
   const slots=Array.from({length:ui.maxK},(_,i)=>({used:i<ui.maxK-ui.left,cur:i===ui.maxK-ui.left&&phase==="play"}));
-  const tierKnives=KNIVES.filter(k=>k.tier===shopTier||(shopTier==="arzon"&&k.tier===undefined&&k.price<200));
-  const tierNames={arzon:"ARZON (0–150)",ortacha:"O'RTACHA (200–450)",qimmat:"QIMMAT (550–900)"};
   const tierColors={arzon:"#4caf50",ortacha:"#ffb300",qimmat:"#e8c840"};
+  const tierNames={arzon:"ARZON (0–150)",ortacha:"O'RTACHA (200–450)",qimmat:"QIMMAT (550–900)"};
 
   /* ══ HOME ══ */
   if(screen==="home"){return(
@@ -1038,7 +1023,13 @@ export default function KnifeHit(){
             <span style={{fontSize:18,color:"rgba(255,255,255,.7)"}}>{bestScore}</span>
           </div>
         </div>
-        <div style={{marginTop:24,textAlign:"center",lineHeight:1}}>
+        {/* ── YANGI: Home da jami olma achkosi ko'rsatiladi ── */}
+        <div style={{marginTop:8,display:"flex",alignItems:"center",gap:6,background:"rgba(255,80,40,.06)",border:"1px solid rgba(255,80,40,.15)",borderRadius:16,padding:"4px 14px"}}>
+          <span>🍎</span>
+          <span style={{fontSize:10,letterSpacing:2,color:"rgba(255,120,80,.5)"}}>JAMI OLMA</span>
+          <span style={{fontSize:18,color:"#ff8866"}}>{totalAppleScore}</span>
+        </div>
+        <div style={{marginTop:16,textAlign:"center",lineHeight:1}}>
           <div style={{fontSize:10,letterSpacing:8,color:"rgba(233,69,96,.6)",marginBottom:4}}>ARCADE</div>
           <div style={{fontSize:88,background:"linear-gradient(180deg,#fff,rgba(255,255,255,.5))",WebkitBackgroundClip:"text",WebkitTextFillColor:"transparent",letterSpacing:4}}>KNIFE</div>
           <div style={{fontSize:88,background:"linear-gradient(180deg,#e94560,#ff5533)",WebkitBackgroundClip:"text",WebkitTextFillColor:"transparent",letterSpacing:4,marginTop:-8}}>HIT</div>
@@ -1052,7 +1043,7 @@ export default function KnifeHit(){
           </div>
         </div>
         <div style={{display:"flex",gap:20,marginTop:14}}>
-          {[["BOSQICH","20","#e94560"],["PICHOQ","9","#ffb300"],["BOSS","4","#e8c840"]].map(([l,v,c])=>(
+          {[["BOSQICH","20","#e94560"],["PICHOQ","39","#ffb300"],["BOSS","4","#e8c840"]].map(([l,v,c])=>(
             <div key={l} style={{textAlign:"center"}}><div style={{fontSize:9,letterSpacing:2,color:"rgba(255,255,255,.2)"}}>{l}</div><div style={{fontSize:24,color:c}}>{v}</div></div>
           ))}
         </div>
@@ -1074,7 +1065,6 @@ export default function KnifeHit(){
     <div style={{minHeight:"100vh",background:"#080810",display:"flex",alignItems:"center",justifyContent:"center"}}>
       <style>{`@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap');`}</style>
       <div style={{width:414,minHeight:"100vh",background:"linear-gradient(160deg,#0c0a1c,#0a1230,#0c0a1c)",display:"flex",flexDirection:"column",fontFamily:"'Bebas Neue',cursive",color:"#fff"}}>
-        {/* header */}
         <div style={{display:"flex",alignItems:"center",justifyContent:"space-between",padding:"16px 14px 10px",position:"sticky",top:0,background:"rgba(8,8,16,.97)",backdropFilter:"blur(12px)",zIndex:10,borderBottom:"1px solid rgba(255,255,255,.06)"}}>
           <button onClick={()=>setScreen("home")} style={{background:"rgba(255,255,255,.05)",border:"1px solid rgba(255,255,255,.1)",color:"rgba(255,255,255,.7)",padding:"6px 12px",cursor:"pointer",borderRadius:10,fontSize:13,fontFamily:"'Bebas Neue',cursive",letterSpacing:2}}>← ORQAGA</button>
           <div style={{fontSize:22,letterSpacing:4}}>PICHOQ DO'KONI</div>
@@ -1082,8 +1072,6 @@ export default function KnifeHit(){
             <span>🪙</span><span style={{fontSize:18,color:"#ffd700"}}>{totalCoins}</span>
           </div>
         </div>
-
-        {/* tier tabs */}
         <div style={{display:"flex",gap:6,padding:"10px 12px 6px"}}>
           {["arzon","ortacha","qimmat"].map(tier=>(
             <button key={tier} onClick={()=>setShopTier(tier)}
@@ -1102,8 +1090,6 @@ export default function KnifeHit(){
           {tierNames[shopTier]}
         </div>
         <div style={{fontSize:8,letterSpacing:2,color:"rgba(255,255,255,.18)",textAlign:"center",paddingBottom:8}}>🍎 OLMALARNI URIB TANGA YIG'ING</div>
-
-        {/* grid */}
         <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:8,padding:"2px 10px 24px",overflowY:"auto"}}>
           {shownKnives.map(knife=>{
             const owned=ownedKnives.includes(knife.id);
@@ -1151,8 +1137,9 @@ export default function KnifeHit(){
             <div style={{fontSize:36,color:"#fff",lineHeight:1}}>{ui.score}</div>
           </div>
           <div style={{display:"flex",flexDirection:"column",gap:3,alignItems:"flex-end"}}>
+            {/* ── YANGI: o'yin ichida ham totalAppleScore ko'rinadi ── */}
             <div style={{display:"flex",alignItems:"center",gap:4,background:"rgba(255,80,40,.08)",border:"1px solid rgba(255,80,40,.18)",borderRadius:12,padding:"2px 8px"}}>
-              <span style={{fontSize:12}}>🍎</span><span style={{fontSize:13,color:"#ff8866"}}>{ui.appleScore||0}</span>
+              <span style={{fontSize:12}}>🍎</span><span style={{fontSize:13,color:"#ff8866"}}>{totalAppleScore}</span>
             </div>
             <div style={{display:"flex",alignItems:"center",gap:4,background:"rgba(255,215,0,.07)",border:"1px solid rgba(255,215,0,.15)",borderRadius:12,padding:"2px 8px"}}>
               <span style={{fontSize:11}}>🪙</span><span style={{fontSize:12,color:"#ffd700"}}>{totalCoins}</span>
@@ -1189,8 +1176,8 @@ export default function KnifeHit(){
                   <div style={{fontSize:28,color:"#fff"}}>{overlayData.score}</div>
                 </div>
                 <div style={{textAlign:"center",background:"rgba(255,80,40,.06)",border:"1px solid rgba(255,80,40,.15)",borderRadius:12,padding:"8px 14px"}}>
-                  <div style={{fontSize:8,letterSpacing:3,color:"rgba(255,100,60,.5)"}}>OLMA</div>
-                  <div style={{fontSize:28,color:"#ff8866"}}>{overlayData.appleScore||0}</div>
+                  <div style={{fontSize:8,letterSpacing:3,color:"rgba(255,100,60,.5)"}}>JAMI OLMA</div>
+                  <div style={{fontSize:28,color:"#ff8866"}}>{overlayData.appleScore}</div>
                 </div>
                 <div style={{textAlign:"center",background:"rgba(255,215,0,.06)",border:"1px solid rgba(255,215,0,.15)",borderRadius:12,padding:"8px 14px"}}>
                   <div style={{fontSize:8,letterSpacing:3,color:"rgba(255,215,0,.4)"}}>TANGA</div>
